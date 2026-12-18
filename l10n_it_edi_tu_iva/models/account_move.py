@@ -3,8 +3,6 @@
 
 from datetime import date
 
-from markupsafe import escape
-
 from odoo import api, fields, models
 
 #: First date whose documents must cite the Testo Unico IVA
@@ -40,49 +38,6 @@ TU_IVA_NOTE_REFERENCES = {
 
 class AccountMove(models.Model):
     _inherit = "account.move"
-
-    # Note of the fiscal position as printed on the invoice, citing the Testo
-    # Unico IVA from 2027. `taxes_legal_notes` is not redeclared: the depends of
-    # this module are merged with the ones of the parent override.
-    l10n_it_tu_iva_note = fields.Html(
-        compute="_compute_l10n_it_tu_iva_note",
-        string="TU IVA note",
-    )
-
-    @api.depends(
-        "fiscal_position_id.note",
-        "invoice_date",
-        "date",
-        "reversed_entry_id.invoice_date",
-        "company_id.account_fiscal_country_id",
-    )
-    @api.depends_context("lang")
-    def _compute_l10n_it_tu_iva_note(self):
-        for move in self:
-            note = move.fiscal_position_id.note
-            if note and move._l10n_it_tu_iva_applies():
-                for legacy, reference in TU_IVA_NOTE_REFERENCES.items():
-                    note = note.replace(legacy, reference)
-            move.l10n_it_tu_iva_note = note
-
-    @api.depends(
-        "line_ids.tax_ids",
-        "line_ids.tax_ids.l10n_it_exempt_reason",
-        "line_ids.tax_ids.l10n_it_law_reference",
-        "line_ids.tax_ids.l10n_it_law_reference_until_2026",
-        "invoice_date",
-        "date",
-        "reversed_entry_id.invoice_date",
-        "company_id.account_fiscal_country_id",
-    )
-    def _compute_taxes_legal_notes(self):
-        res = super()._compute_taxes_legal_notes()
-        for move in self:
-            references = move._l10n_it_tu_iva_get_printed_references()
-            if references:
-                notes = "".join(f"<p>{escape(ref)}</p>" for ref in references)
-                move.taxes_legal_notes = (move.taxes_legal_notes or "") + notes
-        return res
 
     def _l10n_it_tu_iva_get_printed_references(self):
         """Normative references printed on the invoice, one per reference."""

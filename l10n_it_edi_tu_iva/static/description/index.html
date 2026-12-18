@@ -8,10 +8,11 @@
 
 /*
 :Author: David Goodger (goodger@python.org)
-:Id: $Id: html4css1.css 8954 2022-01-20 10:10:25Z milde $
+:Id: $Id: html4css1.css 9511 2024-01-13 09:50:07Z milde $
 :Copyright: This stylesheet has been placed in the public domain.
 
 Default cascading style sheet for the HTML output of Docutils.
+Despite the name, some widely supported CSS2 features are used.
 
 See https://docutils.sourceforge.io/docs/howto/html-stylesheets.html for how to
 customize this style sheet.
@@ -274,7 +275,7 @@ pre.literal-block, pre.doctest-block, pre.math, pre.code {
   margin-left: 2em ;
   margin-right: 2em }
 
-pre.code .ln { color: grey; } /* line numbers */
+pre.code .ln { color: gray; } /* line numbers */
 pre.code, code { background-color: #eeeeee }
 pre.code .comment, code .comment { color: #5C6576 }
 pre.code .keyword, code .keyword { color: #3B0D06; font-weight: bold }
@@ -300,7 +301,7 @@ span.option {
 span.pre {
   white-space: pre }
 
-span.problematic {
+span.problematic, pre.problematic {
   color: red }
 
 span.section-subtitle {
@@ -362,7 +363,9 @@ ul.auto-toc {
 <div class="document">
 
 
-<a class="reference external image-reference" href="https://odoo-community.org/get-involved?utm_source=readme"><img alt="Odoo Community Association" src="https://odoo-community.org/readme-banner-image" /></a>
+<a class="reference external image-reference" href="https://odoo-community.org/get-involved?utm_source=readme">
+<img alt="Odoo Community Association" src="https://odoo-community.org/readme-banner-image" />
+</a>
 <div class="section" id="italy-e-invoicing-testo-unico-iva-references">
 <h1>Italy - E-invoicing - Testo Unico IVA references</h1>
 <!-- !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
@@ -483,17 +486,6 @@ short and use latin-1 characters only.</p>
 <p>To move the date from which the new references apply, override
 <tt class="docutils literal">_l10n_it_tu_iva_start_date</tt>; to update other wordings, extend
 <tt class="docutils literal">_l10n_it_tu_iva_get_tu_iva_reference</tt>.</p>
-<p>The reference to cite on a document is returned by
-<tt class="docutils literal">_l10n_it_tu_iva_law_reference</tt>, called on the tax with the date of
-the document and on the invoice with the tax (a credit note follows the
-date of the document it corrects): the modules that print the tax in a
-legal report use it instead of the name of the tax.</p>
-<p>The citations of the notes of the Italian fiscal positions are
-translated too (<tt class="docutils literal">TU_IVA_NOTE_REFERENCES</tt>), when the PDF is printed: a
-note edited by the user, or translated into a language whose wording
-this module does not ship, is printed as it is. The notes are translated
-data shipped by <tt class="docutils literal">l10n_it</tt>, so they are not updated in the database and
-this part of the module is still needed after 2026.</p>
 <p><strong>Italiano</strong></p>
 <p>Installare il modulo: il riferimento normativo di ogni imposta italiana
 che cita un decreto sostituito dal Testo Unico IVA viene aggiornato e la
@@ -528,17 +520,6 @@ testo, quindi conviene usare riferimenti brevi e solo caratteri latin-1.</p>
 <p>Per spostare la data a partire dalla quale si applicano i nuovi
 riferimenti sovrascrivere <tt class="docutils literal">_l10n_it_tu_iva_start_date</tt>; per aggiornare
 altre diciture estendere <tt class="docutils literal">_l10n_it_tu_iva_get_tu_iva_reference</tt>.</p>
-<p>Il riferimento da citare su un documento viene restituito da
-<tt class="docutils literal">_l10n_it_tu_iva_law_reference</tt>, chiamato sull’imposta con la data del
-documento e sulla fattura con l’imposta (una nota di credito segue la
-data del documento che rettifica): i moduli che stampano l’imposta in un
-registro o in una liquidazione lo usano al posto del nome dell’imposta.</p>
-<p>Vengono tradotti anche i riferimenti delle note delle posizioni fiscali
-italiane (<tt class="docutils literal">TU_IVA_NOTE_REFERENCES</tt>), al momento della stampa del PDF:
-una nota modificata dall’utente, o tradotta in una lingua di cui il
-modulo non fornisce la dicitura, viene stampata invariata. Le note sono
-dati tradotti forniti da <tt class="docutils literal">l10n_it</tt>, quindi non vengono aggiornate nel
-database e questa parte del modulo serve ancora dopo il 2026.</p>
 </div>
 <div class="section" id="usage">
 <h2><a class="toc-backref" href="#toc-entry-2">Usage</a></h2>
@@ -612,7 +593,9 @@ If you spotted it first, help us to smash it by providing a detailed and welcome
 <div class="section" id="maintainers">
 <h3><a class="toc-backref" href="#toc-entry-6">Maintainers</a></h3>
 <p>This module is maintained by the OCA.</p>
-<a class="reference external image-reference" href="https://odoo-community.org"><img alt="Odoo Community Association" src="https://odoo-community.org/logo.png" /></a>
+<a class="reference external image-reference" href="https://odoo-community.org">
+<img alt="Odoo Community Association" src="https://odoo-community.org/logo.png" />
+</a>
 <p>OCA, or the Odoo Community Association, is a nonprofit organization whose
 mission is to support the collaborative development of Odoo features and
 promote its widespread use.</p>

@@ -33,19 +33,6 @@ To move the date from which the new references apply, override
 `_l10n_it_tu_iva_start_date`; to update other wordings, extend
 `_l10n_it_tu_iva_get_tu_iva_reference`.
 
-The reference to cite on a document is returned by
-`_l10n_it_tu_iva_law_reference`, called on the tax with the date of the
-document and on the invoice with the tax (a credit note follows the date of
-the document it corrects): the modules that print the tax in a legal report
-use it instead of the name of the tax.
-
-The citations of the notes of the Italian fiscal positions are translated too
-(`TU_IVA_NOTE_REFERENCES`), when the PDF is printed: a note edited by the user,
-or translated into a language whose wording this module does not ship, is
-printed as it is. The notes are translated data shipped by `l10n_it`, so they
-are not updated in the database and this part of the module is still needed
-after 2026.
-
 **Italiano**
 
 Installare il modulo: il riferimento normativo di ogni imposta italiana che cita
@@ -83,16 +70,3 @@ solo caratteri latin-1.
 Per spostare la data a partire dalla quale si applicano i nuovi riferimenti
 sovrascrivere `_l10n_it_tu_iva_start_date`; per aggiornare altre diciture
 estendere `_l10n_it_tu_iva_get_tu_iva_reference`.
-
-Il riferimento da citare su un documento viene restituito da
-`_l10n_it_tu_iva_law_reference`, chiamato sull'imposta con la data del documento
-e sulla fattura con l'imposta (una nota di credito segue la data del documento
-che rettifica): i moduli che stampano l'imposta in un registro o in una
-liquidazione lo usano al posto del nome dell'imposta.
-
-Vengono tradotti anche i riferimenti delle note delle posizioni fiscali
-italiane (`TU_IVA_NOTE_REFERENCES`), al momento della stampa del PDF: una nota
-modificata dall'utente, o tradotta in una lingua di cui il modulo non fornisce
-la dicitura, viene stampata invariata. Le note sono dati tradotti forniti da
-`l10n_it`, quindi non vengono aggiornate nel database e questa parte del modulo
-serve ancora dopo il 2026.
